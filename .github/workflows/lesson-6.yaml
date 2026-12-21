@@ -40,3 +40,14 @@ jobs:
         with:
           name: cypress-videos
           path: frontend/cypress/videos/
+
+  security_test:
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Dynamic Application Security Scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: 'http://hangryhippo.quantic.host/'
+          artifact_name: zap-scan
